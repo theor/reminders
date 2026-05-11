@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:medicinereminder/l10n/app_localizations.dart';
 
 class MyAppBar extends StatelessWidget {
   const MyAppBar({
@@ -11,6 +12,7 @@ class MyAppBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final deviceWidth = MediaQuery.of(context).size.width;
+    final l10n = AppLocalizations.of(context)!;
 
     return Container(
       color: greenColor,
@@ -29,7 +31,7 @@ class MyAppBar extends StatelessWidget {
               ),
               const SizedBox(width: 10),
               Text(
-                'Medicine Reminder',
+                l10n.appBarTitle,
                 style: TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.w600,

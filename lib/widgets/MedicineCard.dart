@@ -1,13 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:medicinereminder/l10n/app_localizations.dart';
 import '../database/moor_database.dart';
-
-String _formatTime(int hour, int minute) {
-  final tod = TimeOfDay(hour: hour, minute: minute);
-  final h = tod.hourOfPeriod == 0 ? 12 : tod.hourOfPeriod;
-  final m = minute.toString().padLeft(2, '0');
-  final period = tod.period == DayPeriod.am ? 'AM' : 'PM';
-  return '$h:$m $period';
-}
 
 class MedicineCard extends StatelessWidget {
   final MedicinesTableData medicine;
@@ -17,6 +10,7 @@ class MedicineCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     double width = MediaQuery.of(context).size.width;
     return Container(
       width: 180,
@@ -68,7 +62,9 @@ class MedicineCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(bottom: 4),
               child: Text(
-                _formatTime(medicine.hour!, medicine.minute!),
+                MaterialLocalizations.of(context).formatTimeOfDay(
+                  TimeOfDay(hour: medicine.hour!, minute: medicine.minute!),
+                ),
                 style: TextStyle(
                   fontSize: width * .03,
                   color: Colors.grey[600],
@@ -79,7 +75,7 @@ class MedicineCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: Text(
-                '${medicine.stock} left',
+                l10n.stockLeft(medicine.stock!),
                 style: TextStyle(
                   fontSize: width * .03,
                   color: medicine.stock! <= 5

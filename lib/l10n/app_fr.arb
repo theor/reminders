@@ -1,0 +1,47 @@
+{
+  "@@locale": "fr",
+  "appTitle": "Rappel Médicaments",
+  "appBarTitle": "Rappel Médicaments",
+  "errorLoadMedicines": "Impossible de charger les médicaments.",
+  "medicineAdded": "Le médicament a été ajouté !",
+  "editMedicine": "Modifier le médicament",
+  "addNewMedicine": "Ajouter un médicament",
+  "saveChanges": "Enregistrer",
+  "addMedicine": "Ajouter",
+  "nameLabel": "Nom",
+  "nameDefault": "Nouveau",
+  "nameShort": "Nom trop court",
+  "doseLabel": "Dose",
+  "doseDefault": "1",
+  "doseRequired": "La dose est requise",
+  "doseTooLong": "La dose est trop longue",
+  "stockLabel": "Stock restant",
+  "stockDefault": "30",
+  "enterValidNumber": "Entrez un nombre valide",
+  "editItem": "Modifier",
+  "editReminderTime": "Modifier l'heure du rappel",
+  "testNotification": "Test (dans 5 secondes)",
+  "delete": "Supprimer",
+  "deleteMedicineTitle": "Supprimer le médicament",
+  "deleteConfirm": "Supprimer \"{name}\" ?",
+  "@deleteConfirm": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "cancel": "Annuler",
+  "medicineNameDeleted": "{name} supprimé",
+  "@medicineNameDeleted": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "medicineDeleted": "Médicament supprimé",
+  "noMedicineYet": "Aucun médicament ajouté",
+  "stockLeft": "{count} restant",
+  "@stockLeft": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:medicinereminder/l10n/app_localizations.dart';
 import 'package:medicinereminder/animations/fade_animation.dart';
 
 class MedicineEmptyState extends StatelessWidget {
@@ -6,6 +7,7 @@ class MedicineEmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return FadeAnimation(
       .5,
       Column(
@@ -17,10 +19,10 @@ class MedicineEmptyState extends StatelessWidget {
             width: 120,
             fit: BoxFit.cover,
           ),
-          SizedBox(height: 8),
+          const SizedBox(height: 8),
           Text(
-            'No Medicine Added Yet',
-            style: TextStyle(
+            l10n.noMedicineYet,
+            style: const TextStyle(
                 fontWeight: FontWeight.w300, fontSize: 16, letterSpacing: 1.2),
           )
         ],

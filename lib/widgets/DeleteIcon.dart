@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:medicinereminder/l10n/app_localizations.dart';
 import 'package:medicinereminder/animations/fade_animation.dart';
 import 'package:scoped_model/scoped_model.dart';
 import '../database/moor_database.dart';
@@ -16,6 +17,7 @@ class _DeleteIconState extends State<DeleteIcon> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Positioned(
         bottom: 20,
         left: 100,
@@ -54,13 +56,13 @@ class _DeleteIconState extends State<DeleteIcon> {
               model.notificationManager.removeReminder(medicine.id!);
               setState(() => _color = Colors.grey);
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
+                SnackBar(
                   backgroundColor: Colors.red,
                   content: Text(
-                    'Medicine deleted',
-                    style: TextStyle(fontSize: 20),
+                    l10n.medicineDeleted,
+                    style: const TextStyle(fontSize: 20),
                   ),
-                  duration: Duration(seconds: 1),
+                  duration: const Duration(seconds: 1),
                 ),
               );
             },

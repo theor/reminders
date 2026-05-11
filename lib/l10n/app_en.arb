@@ -1,0 +1,47 @@
+{
+  "@@locale": "en",
+  "appTitle": "Medicine Reminders",
+  "appBarTitle": "Medicine Reminders",
+  "errorLoadMedicines": "Couldn't load medicines.",
+  "medicineAdded": "Medication added!",
+  "editMedicine": "Edit Medication",
+  "addNewMedicine": "Add New Medication",
+  "saveChanges": "Save Changes",
+  "addMedicine": "Add Medication",
+  "nameLabel": "Name",
+  "nameDefault": "My medicine",
+  "nameShort": "Name is too short",
+  "doseLabel": "Dose",
+  "doseDefault": "1",
+  "doseRequired": "Dose is required",
+  "doseTooLong": "Dose is too long",
+  "stockLabel": "Stock remaining",
+  "stockDefault": "30",
+  "enterValidNumber": "Enter a valid number",
+  "editItem": "Edit medicine",
+  "editReminderTime": "Change reminder time",
+  "testNotification": "Send test reminder (5 s)",
+  "delete": "Delete",
+  "deleteMedicineTitle": "Delete Medication",
+  "deleteConfirm": "Delete \"{name}\"?",
+  "@deleteConfirm": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "cancel": "Cancel",
+  "medicineNameDeleted": "{name} deleted",
+  "@medicineNameDeleted": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "medicineDeleted": "Medication deleted",
+  "noMedicineYet": "No medicines added yet",
+  "stockLeft": "{count} left",
+  "@stockLeft": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  }
+}

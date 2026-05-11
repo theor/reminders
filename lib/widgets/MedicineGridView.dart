@@ -1,6 +1,7 @@
 import '../database/moor_database.dart';
 import '../models/Medicine.dart';
 import 'package:flutter/material.dart';
+import 'package:medicinereminder/l10n/app_localizations.dart';
 import 'AddMedicine.dart';
 import 'MedicineCard.dart';
 import 'package:scoped_model/scoped_model.dart';
@@ -58,6 +59,7 @@ class MedicineGridView extends StatelessWidget {
 
   void _showMenu(
       BuildContext context, MedicinesTableData medicine, MedicineModel model) {
+    final l10n = AppLocalizations.of(context)!;
     showModalBottomSheet(
       context: context,
       shape: const RoundedRectangleBorder(
@@ -72,7 +74,7 @@ class MedicineGridView extends StatelessWidget {
           children: [
             ListTile(
               leading: const Icon(Icons.edit),
-              title: const Text('Edit item'),
+              title: Text(l10n.editItem),
               onTap: () {
                 Navigator.pop(ctx);
                 _openEditForm(context, medicine, model);
@@ -80,7 +82,7 @@ class MedicineGridView extends StatelessWidget {
             ),
             ListTile(
               leading: const Icon(Icons.access_time),
-              title: const Text('Edit reminder time'),
+              title: Text(l10n.editReminderTime),
               onTap: () {
                 Navigator.pop(ctx);
                 _editReminderTime(context, medicine, model);
@@ -88,7 +90,7 @@ class MedicineGridView extends StatelessWidget {
             ),
             ListTile(
               leading: const Icon(Icons.bug_report),
-              title: const Text('Test (fire in 5 seconds)'),
+              title: Text(l10n.testNotification),
               onTap: () {
                 Navigator.pop(ctx);
                 model.notificationManager
@@ -98,7 +100,7 @@ class MedicineGridView extends StatelessWidget {
             ),
             ListTile(
               leading: const Icon(Icons.delete, color: Colors.red),
-              title: const Text('Delete', style: TextStyle(color: Colors.red)),
+              title: Text(l10n.delete, style: const TextStyle(color: Colors.red)),
               onTap: () {
                 Navigator.pop(ctx);
                 _confirmDelete(context, medicine, model);
@@ -112,15 +114,16 @@ class MedicineGridView extends StatelessWidget {
 
   void _confirmDelete(
       BuildContext context, MedicinesTableData medicine, MedicineModel model) {
+    final l10n = AppLocalizations.of(context)!;
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Delete medicine'),
-        content: Text('Delete "${medicine.name}"?'),
+        title: Text(l10n.deleteMedicineTitle),
+        content: Text(l10n.deleteConfirm(medicine.name)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
+            child: Text(l10n.cancel),
           ),
           TextButton(
             onPressed: () async {
@@ -130,10 +133,10 @@ class MedicineGridView extends StatelessWidget {
               model.notificationManager.removeReminder(medicine.id!);
               model.refreshList();
               messenger.showSnackBar(
-                SnackBar(content: Text('${medicine.name} deleted')),
+                SnackBar(content: Text(l10n.medicineNameDeleted(medicine.name))),
               );
             },
-            child: const Text('Delete', style: TextStyle(color: Colors.red)),
+            child: Text(l10n.delete, style: const TextStyle(color: Colors.red)),
           ),
         ],
       ),

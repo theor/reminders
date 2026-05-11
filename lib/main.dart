@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widget_previews.dart';
+import 'package:medicinereminder/l10n/app_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:medicinereminder/animations/fade_animation.dart';
 import 'package:medicinereminder/notifications/NotificationManager.dart';
@@ -32,7 +34,17 @@ class MyApp extends StatelessWidget {
         }
       },
       child: MaterialApp(
-        title: 'Medicine Reminder',
+        onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
+        localizationsDelegates: [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [
+          Locale('en'),
+          Locale('fr'),
+        ],
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           primaryColor: const Color(0xff3593FC),
@@ -83,7 +95,7 @@ class _MyMedicineReminder extends State<MyMedicineReminder> {
                   child: ScopedModelDescendant<MedicineModel>(
                     builder: (context, child, model) {
                       return Stack(children: <Widget>[
-                        buildMedicinesView(model),
+                        buildMedicinesView(context, model),
                         (model.getCurrentIconState() == DeleteIconState.hide)
                             ? Container()
                             : const DeleteIcon()
@@ -97,7 +109,8 @@ class _MyMedicineReminder extends State<MyMedicineReminder> {
     );
   }
 
-  FutureBuilder buildMedicinesView(MedicineModel model) {
+  FutureBuilder buildMedicinesView(BuildContext context, MedicineModel model) {
+    final l10n = AppLocalizations.of(context)!;
     return FutureBuilder(
       future: model.getMedicineList(),
       builder: (context, snapshot) {
@@ -107,9 +120,9 @@ class _MyMedicineReminder extends State<MyMedicineReminder> {
           return MedicineGridView(data.cast());
         }
         if (snapshot.hasError) {
-          return const Center(
-              child: Text('Could not load medicines.',
-                  style: TextStyle(color: Colors.red)));
+          return Center(
+              child: Text(l10n.errorLoadMedicines,
+                  style: const TextStyle(color: Colors.red)));
         }
         return const Center(child: CircularProgressIndicator());
       },
@@ -117,6 +130,7 @@ class _MyMedicineReminder extends State<MyMedicineReminder> {
   }
 
   void buildBottomSheet(double height, MedicineModel model) async {
+    final l10n = AppLocalizations.of(context)!;
     final toastColor = Theme.of(context).colorScheme.secondary;
     var medicineId = await showModalBottomSheet(
         shape: const RoundedRectangleBorder(
@@ -133,7 +147,7 @@ class _MyMedicineReminder extends State<MyMedicineReminder> {
 
     if (medicineId != null) {
       Fluttertoast.showToast(
-          msg: "The Medicine was added!",
+          msg: l10n.medicineAdded,
           toastLength: Toast.LENGTH_SHORT,
           gravity: ToastGravity.BOTTOM,
           backgroundColor: toastColor,
